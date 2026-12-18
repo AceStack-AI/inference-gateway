@@ -21,6 +21,6 @@ Requires Node.js 22+ and Git. The server exposes fixture-driven `GET /report` an
 
 Find the pinned brief at [AceStack AI](https://acestack.ai/repository-interview). Keep results deterministic. Read the synthetic trace before changing the scheduling or metrics logic.
 
-## Challenge · Separate time waiting from model compute
+## Challenge · Bound the waiting queue and recover worker capacity
 
-The release report attributes queue delay to the model. An attempt that finishes near a deadline can also be counted as a completed request when the gateway reports expiry. Count successful, cancelled and expired requests from the request lifecycle. Use the appropriate timestamps for wait and compute, including retries. Compare the result for busy and idle workers.
+The gateway accepts work past its configured capacity and only cancels waiting requests. Preserve the active worker limit and enforce backpressure on waiting jobs. Cancellation of an active request should stop its simulated effect and release capacity for other admitted work. Verify behavior after a provider error, a retry, and a deadline. Keep request outcomes observable and terminal exactly once.

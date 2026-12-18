@@ -3,9 +3,9 @@ import { test } from 'node:test';
 import { simulate } from '../src/app/simulate.mjs';
 import { config, event, request } from './helpers.mjs';
 
-test('waiting for a worker is not model compute',()=>{
-    const result=simulate(request([event('a',0,15,[6]),event('b',1,15,[4])]),config);
-    assert.equal(result.metrics.computeP95,6);
-    assert.equal(result.metrics.waitP95,5);
-    assert.equal(result.metrics.completed,2);
+test('a full wait queue responds with backpressure',()=>{
+    const result=simulate(request([event('a',0,20,[6]),event('b',1,20),event('c',1,20),event('d',1,20)]),config);
+    const rejected=result.events.find(row=>row.id==='d'&&row.kind==='rejected');
+    assert.equal(rejected?.reason,'capacity');
+    assert.equal(result.events.filter(row=>row.kind==='succeeded').length,3);
 });
