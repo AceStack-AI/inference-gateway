@@ -1,0 +1,14 @@
+{
+  "name": "inference-gateway",
+  "type": "module",
+  "version": "1.0.0",
+  "private": true,
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "start": "node src/server.mjs",
+    "load": "node src/load/cli.mjs",
+    "test": "node --test test/smoke.test.mjs test/public.test.mjs"
+  }
+}

@@ -1,0 +1,58 @@
+{
+  "until": 24,
+  "events": [
+    {
+      "id": "a",
+      "at": 0,
+      "deadline": 12,
+      "kind": "submit",
+      "plan": [
+        {
+          "ticks": 5,
+          "outcome": "success"
+        }
+      ]
+    },
+    {
+      "id": "b",
+      "at": 1,
+      "deadline": 10,
+      "kind": "submit",
+      "plan": [
+        {
+          "ticks": 3,
+          "outcome": "success"
+        }
+      ]
+    },
+    {
+      "id": "c",
+      "at": 1,
+      "deadline": 10,
+      "kind": "submit",
+      "plan": [
+        {
+          "ticks": 2,
+          "outcome": "success"
+        }
+      ]
+    },
+    {
+      "id": "d",
+      "at": 1,
+      "deadline": 12,
+      "kind": "submit",
+      "plan": [
+        {
+          "ticks": 1,
+          "outcome": "success"
+        }
+      ]
+    },
+    {
+      "id": "b",
+      "at": 3,
+      "kind": "cancel"
+    }
+  ]
+}

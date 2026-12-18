@@ -1,0 +1,5 @@
+{
+  "workers": 1,
+  "retries": 1,
+  "waitingLimit": 2
+}
